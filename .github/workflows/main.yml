@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -18,13 +18,19 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Build with Gradle
-        run: |
-          chmod +x gradlew
-          ./gradlew build
+      - name: Give permission
+        run: chmod +x gradlew
+
+      - name: Build JAR (detailed)
+        run: ./gradlew build --stacktrace
+
+      - name: List files (debug)
+        run: ls -R
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: jar-file
-          path: build/libs/*.jar
+          path: |
+            build/libs/*.jar
+            **/*.jar
